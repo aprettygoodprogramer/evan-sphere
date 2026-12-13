@@ -1,11 +1,18 @@
-import { Outlet } from "react-router-dom";
-import PageShell from "../components/PageShell";
+import { Outlet, useParams } from "react-router-dom";
+import Page from "../components/Page";
+import "./blog.css";
 
 function BlogLayout() {
+  const { slug } = useParams();
+
   return (
-    <PageShell centered={false} backTo="/" backLabel="home" show3D>
+    <Page
+      title="Blog"
+      backTo={slug ? "/blog" : "/"}
+      backLabel={slug ? "All posts" : "Home"}
+    >
       <Outlet />
-    </PageShell>
+    </Page>
   );
 }
 

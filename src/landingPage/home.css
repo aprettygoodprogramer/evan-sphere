@@ -1,0 +1,107 @@
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 5rem 1.5rem;
+}
+
+.home > * {
+  position: relative;
+}
+
+.home .home-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Always-on faint layer, plus a full-strength one masked to the pointer */
+.home-grid::before,
+.home-grid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.home-grid::before {
+  opacity: 0.2;
+}
+
+.home-grid::after {
+  mask-image: radial-gradient(
+    600px circle at var(--x, 0) var(--y, 0),
+    black,
+    transparent 80%
+  );
+}
+
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.home-nav {
+  justify-content: center;
+  font-size: var(--text-base);
+}
+
+.home-github {
+  display: flex;
+  color: var(--ink-soft);
+}
+
+.home-github:hover {
+  color: #000;
+}
+
+.home-sites {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: var(--text-base);
+}
+
+.home-ball {
+  height: 28rem;
+  max-width: 40rem;
+}
+
+.home-all {
+  width: 100%;
+  max-width: 64rem;
+  margin-top: 3rem;
+}
+
+.home-all ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2.5rem 3rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 40rem) {
+  .home {
+    padding: 4rem 1.5rem;
+  }
+
+  .home-ball {
+    height: 22rem;
+  }
+
+  .home-all {
+    margin-top: 1.5rem;
+  }
+
+  .home-all ul {
+    gap: 1.75rem;
+  }
+}

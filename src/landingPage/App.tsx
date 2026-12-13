@@ -1,90 +1,95 @@
-import { Link } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import Ball from "../components/Ball";
 import GithubIcon from "../components/GithubIcon";
-import PageShell from "../components/PageShell";
+import { experiments, portfolioPage } from "../pages";
+import "./home.css";
 
-const allPages = [
-  { to: "/portfolio", title: "Portfolio", desc: "My skills, projects, and journey." },
-  { to: "/blog", title: "Blog", desc: "Thoughts and articles on tech and dev." },
-  { to: "/sortingAlg", title: "Sorting Visualizer", desc: "Bubble, insertion, quick & bogo sort." },
-  { to: "/pathfinding", title: "Pathfinding Visualizer", desc: "BFS finds the shortest path." },
-  { to: "/ProceduralContentGenerator", title: "Perlin Noise Generator", desc: "Generate procedural terrain maps." },
-  { to: "/TimeManager", title: "Task Manager", desc: "A drag-and-drop kanban board." },
-  { to: "/hangman", title: "Hangman", desc: "The classic word-guessing game." },
-  { to: "/SpaceShipGame", title: "Spaceship Game", desc: "A strategy spaceship builder." },
-  { to: "/Towerdefence", title: "Tower Defense", desc: "Defend against waves of enemies." },
- 
-];
+const allPages = [portfolioPage, ...experiments];
+
+const ballPoints = allPages.map((page) => ({
+  id: page.to,
+  tag: page.tag,
+  label: page.title.toLowerCase(),
+}));
+
+// The faint grid, brighter around the pointer
+function GridBackground() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      ref.current?.style.setProperty("--x", `${e.pageX}px`);
+      ref.current?.style.setProperty("--y", `${e.pageY}px`);
+    };
+    window.addEventListener("pointermove", onMove);
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
+
+  return <div ref={ref} className="home-grid" aria-hidden="true" />;
+}
 
 function App() {
+  const navigate = useNavigate();
+
   return (
-    <PageShell>
-      <h1 className="es-title">Evan Ducas</h1>
+    <div className="home">
+      <GridBackground />
 
-      <p className="es-subtitle">
-        Hey, I'm Evan. I'm a 15 year old programmer.
-      </p>
+      <header className="home-intro">
+        <h1>Evan Ducas</h1>
+        <p>Hey, I'm Evan. I'm a 16 year old programmer.</p>
 
-      <nav className="es-nav">
-        <Link to="/about" className="es-link">
-          more about me
-        </Link>
-        <Link to="/portfolio" className="es-link">
-          my portfolio
-        </Link>
-        <Link to="/contact" className="es-link">
-          contact me
-        </Link>
-      </nav>
+        <nav className="links home-nav">
+          <Link to="/about">more about me</Link>
+          <Link to="/portfolio">my portfolio</Link>
+          <Link to="/contact">contact me</Link>
+        </nav>
 
-      <div className="es-icons">
         <a
           href="https://github.com/aprettygoodprogramer"
           target="_blank"
           rel="noopener noreferrer"
-          className="es-icon"
           aria-label="GitHub"
+          className="home-github"
         >
           <GithubIcon size={24} />
         </a>
-      </div>
 
-      <div className="es-prose" style={{ alignItems: "center", textAlign: "center" }}>
-        <p style={{ textAlign: "center" }}>
-          <a
-            href="https://evan-sphere.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="es-link"
-          >
-            evan-sphere.com
+        <div className="home-sites">
+          <a href="https://evanducas.com" target="_blank" rel="noopener noreferrer">
+            evanducas.com
           </a>
-        </p>
-        <p style={{ textAlign: "center" }}>
-          <a
-            href="https://quizlitic.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="es-link"
-          >
+          <a href="https://quizlitic.com" target="_blank" rel="noopener noreferrer">
             quizlitic.com
           </a>
-        </p>
-      </div>
-
-      <section className="es-explore" style={{ width: "100%", marginTop: "3rem" }}>
-        <p className="es-eyebrow">explore</p>
-        <h2 className="es-section-title">Everything on the site</h2>
-        <div className="es-grid">
-          {allPages.map((p) => (
-            <Link key={p.to} to={p.to} className="es-card">
-              <h3 className="es-card-title">{p.title}</h3>
-              <p className="es-card-desc">{p.desc}</p>
-              <span className="es-card-link">Open →</span>
-            </Link>
-          ))}
+          <a href="https://particular.life" target="_blank" rel="noopener noreferrer">
+            particular.life
+          </a>
         </div>
+      </header>
+
+      <Ball
+        className="home-ball"
+        points={ballPoints}
+        onSelect={navigate}
+        cameraZ={4.2}
+      />
+
+      <section className="home-all">
+        <h2 className="rule-head">Everything on the site</h2>
+        <ul>
+          {allPages.map((page) => (
+            <li key={page.to}>
+              <Link to={page.to} className="entry">
+                <h3>{page.title}</h3>
+                <p>{page.desc}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
-    </PageShell>
+    </div>
   );
 }
 

@@ -1,15 +1,30 @@
 import { useState, useCallback } from "react";
 import Grid from "./Grid";
-import PageShell from "../components/PageShell";
+import Page from "../components/Page";
 import "./pathfinding.css";
 
 type Mode = "wall" | "erase" | "start" | "goal";
 
-const ROWS = 40;
-const COLS = 60;
 const CELL_SIZE = 20; // px
+const MAX_COLS = 60;
+const PAGE_GUTTER = 48; // px, both sides of the page together
+
+const modes: { id: Mode; label: string }[] = [
+  { id: "wall", label: "Draw walls" },
+  { id: "erase", label: "Erase walls" },
+  { id: "start", label: "Place start" },
+  { id: "goal", label: "Place goal" },
+];
+
+// As many columns as the screen has room for, and fewer rows on phones so
+// there's still page left to scroll by
+const fitGrid = () => {
+  const cols = Math.floor((window.innerWidth - PAGE_GUTTER) / CELL_SIZE);
+  return { COLS: Math.min(MAX_COLS, cols), ROWS: cols < 30 ? 20 : 30 };
+};
 
 const DrawingGrid: React.FC = () => {
+  const [{ ROWS, COLS }] = useState(fitGrid);
   const [walls, setWalls] = useState<Set<string>>(new Set());
   const [start, setStart] = useState<{ r: number; c: number } | null>(null);
   const [goal, setGoal] = useState<{ r: number; c: number } | null>(null);
@@ -17,6 +32,7 @@ const DrawingGrid: React.FC = () => {
   const [path, setPath] = useState<Set<string>>(new Set());
   const [mode, setMode] = useState<Mode>("wall");
   const [drawing, setDrawing] = useState(false);
+  const [message, setMessage] = useState("");
 
   const keyOf = (r: number, c: number) => `${r},${c}`;
 
@@ -39,7 +55,7 @@ const DrawingGrid: React.FC = () => {
     });
   }, []);
 
-  const handleMouseDown = useCallback(
+  const handleCellDown = useCallback(
     (r: number, c: number) => {
       setDrawing(true);
       const k = keyOf(r, c);
@@ -64,7 +80,7 @@ const DrawingGrid: React.FC = () => {
     [mode, toggleWall, removeWall]
   );
 
-  const handleMouseEnter = useCallback(
+  const handleCellEnter = useCallback(
     (r: number, c: number) => {
       if (!drawing) return;
       if (mode === "wall") toggleWall(r, c);
@@ -76,8 +92,9 @@ const DrawingGrid: React.FC = () => {
   const stopDrawing = useCallback(() => setDrawing(false), []);
 
   const findPath = useCallback(() => {
+    setMessage("");
     if (!start || !goal) {
-      alert("Place both start and goal.");
+      setMessage("Place both a start and a goal first.");
       return;
     }
     const q: Array<[number, number]> = [[start.r, start.c]];
@@ -125,10 +142,10 @@ const DrawingGrid: React.FC = () => {
       }
       newPath.add(keyOf(start.r, start.c));
     } else {
-      alert("No path found.");
+      setMessage("No path found. The walls block every route.");
     }
     setPath(newPath);
-  }, [start, goal, walls]);
+  }, [start, goal, walls, ROWS, COLS]);
 
   const resetAll = useCallback(() => {
     setWalls(new Set());
@@ -136,44 +153,51 @@ const DrawingGrid: React.FC = () => {
     setGoal(null);
     setVisited(new Set());
     setPath(new Set());
+    setMessage("");
   }, []);
 
   return (
-    <PageShell centered={false} backTo="/" backLabel="home">
-      <p className="es-eyebrow">algorithm</p>
-      <h1 className="es-title" style={{ textAlign: "left" }}>
-        Pathfinding Visualizer
-      </h1>
-      <p className="es-subtitle" style={{ textAlign: "left" }}>
-        Draw walls, place a start and goal, then find the shortest path.
-      </p>
+    <Page title="Pathfinding Visualizer" column="75rem">
+      <div className="column path">
+        <div className="page-head">
+          <h1>Pathfinding Visualizer</h1>
+          <p>Draw walls, place a start and goal, then find the shortest path.</p>
+        </div>
 
-      <div className="path-controls">
-        <button className="es-btn" onClick={() => setMode("wall")}>Draw Walls</button>
-        <button className="es-btn" onClick={() => setMode("erase")}>Erase Walls</button>
-        <button className="es-btn" onClick={() => setMode("start")}>Place Start</button>
-        <button className="es-btn" onClick={() => setMode("goal")}>Place Goal</button>
-        <button className="es-btn es-btn--solid" onClick={findPath}>Find Path</button>
-        <button className="es-btn" onClick={resetAll}>Reset</button>
-        <span className="path-mode">Mode: {mode}</span>
-      </div>
+        <div className="toolbar">
+          {modes.map(({ id, label }) => (
+            <button
+              key={id}
+              className="choice"
+              aria-pressed={mode === id}
+              onClick={() => setMode(id)}
+            >
+              <span className={`dot${mode === id ? " is-on" : ""}`} />
+              {label}
+            </button>
+          ))}
+          <button className="action" onClick={findPath}>Find path</button>
+          <button className="choice" onClick={resetAll}>Reset</button>
+          <p role="status">{message}</p>
+        </div>
 
-      <div className="path-grid-scroll">
-        <Grid
-          rows={ROWS}
-          cols={COLS}
-          cellSize={CELL_SIZE}
-          walls={walls}
-          start={start}
-          goal={goal}
-          visited={visited}
-          path={path}
-          onCellMouseDown={handleMouseDown}
-          onCellMouseEnter={handleMouseEnter}
-          onMouseUp={stopDrawing}
-        />
+        <div className="path-scroll">
+          <Grid
+            rows={ROWS}
+            cols={COLS}
+            cellSize={CELL_SIZE}
+            walls={walls}
+            start={start}
+            goal={goal}
+            visited={visited}
+            path={path}
+            onCellDown={handleCellDown}
+            onCellEnter={handleCellEnter}
+            onUp={stopDrawing}
+          />
+        </div>
       </div>
-    </PageShell>
+    </Page>
   );
 };
 

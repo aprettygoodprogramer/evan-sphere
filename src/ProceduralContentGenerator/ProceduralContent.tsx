@@ -1,5 +1,5 @@
 import { useState } from "react";
-import PageShell from "../components/PageShell";
+import Page from "../components/Page";
 import "./ProceduralContentGenerator.css";
 
 interface FormParams {
@@ -10,6 +10,22 @@ interface FormParams {
   lacunarity: number;
   seaLevel: number;
 }
+
+const sliders: {
+  key: keyof FormParams;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  digits: number;
+}[] = [
+  { key: "rooms", label: "Zoom", min: 0, max: 100, step: 1, digits: 0 },
+  { key: "seed", label: "Seed", min: 0, max: 10000, step: 1, digits: 0 },
+  { key: "octaves", label: "Octaves", min: 1, max: 12, step: 1, digits: 0 },
+  { key: "persistence", label: "Persistence", min: 0, max: 1, step: 0.01, digits: 2 },
+  { key: "lacunarity", label: "Lacunarity", min: 1, max: 4, step: 0.1, digits: 1 },
+  { key: "seaLevel", label: "Sea level", min: -1, max: 1, step: 0.01, digits: 2 },
+];
 
 const ProceduralContent: React.FC = () => {
   const [form, setForm] = useState<FormParams>({
@@ -45,102 +61,32 @@ const ProceduralContent: React.FC = () => {
   }
 
   return (
-    <PageShell centered={false} backTo="/" backLabel="home">
-      <p className="es-eyebrow">tool</p>
-      <h1 className="es-title">Procedural Content</h1>
-
-      <div className="pcg-layout">
-        <form className="pcg-form" onSubmit={handleSubmit}>
-          <div className="pcg-slider">
-            <label htmlFor="rooms">Zoom</label>
-            <input
-              id="rooms"
-              type="range"
-              min={0}
-              max={100}
-              value={form.rooms}
-              onChange={(e) => handleChange("rooms", +e.target.value)}
-            />
-            <span>{form.rooms}</span>
-          </div>
-          <div className="pcg-slider">
-            <label htmlFor="seed">Seed</label>
-            <input
-              id="seed"
-              type="range"
-              min={0}
-              max={10000}
-              value={form.seed}
-              onChange={(e) => handleChange("seed", +e.target.value)}
-            />
-            <span>{form.seed}</span>
-          </div>
-          <div className="pcg-slider">
-            <label htmlFor="octaves">Octaves</label>
-            <input
-              id="octaves"
-              type="range"
-              min={1}
-              max={12}
-              step={1}
-              value={form.octaves}
-              onChange={(e) => handleChange("octaves", +e.target.value)}
-            />
-            <span>{form.octaves}</span>
-          </div>
-          <div className="pcg-slider">
-            <label htmlFor="persistence">Persistence</label>
-            <input
-              id="persistence"
-              type="range"
-              min={0.0}
-              max={1.0}
-              step={0.01}
-              value={form.persistence}
-              onChange={(e) => handleChange("persistence", +e.target.value)}
-            />
-            <span>{form.persistence.toFixed(2)}</span>
-          </div>
-          <div className="pcg-slider">
-            <label htmlFor="lacunarity">Lacunarity</label>
-            <input
-              id="lacunarity"
-              type="range"
-              min={1.0}
-              max={4.0}
-              step={0.1}
-              value={form.lacunarity}
-              onChange={(e) => handleChange("lacunarity", +e.target.value)}
-            />
-            <span>{form.lacunarity.toFixed(1)}</span>
-          </div>
-          <div className="pcg-slider">
-            <label htmlFor="seaLevel">Sea Level</label>
-            <input
-              id="seaLevel"
-              type="range"
-              min={-1.0}
-              max={1.0}
-              step={0.01}
-              value={form.seaLevel}
-              onChange={(e) => handleChange("seaLevel", +e.target.value)}
-            />
-            <span>{form.seaLevel.toFixed(2)}</span>
-          </div>
-          <button type="submit" className="es-btn es-btn--solid">
+    <Page title="Perlin Noise Generator" column="64rem">
+      <div className="column noise">
+        <form className="noise-form" onSubmit={handleSubmit}>
+          <h1>Procedural Content</h1>
+          {sliders.map(({ key, label, min, max, step, digits }) => (
+            <label key={key} className="slider">
+              <span>{label}</span>
+              <output>{form[key].toFixed(digits)}</output>
+              <input
+                type="range"
+                min={min}
+                max={max}
+                step={step}
+                value={form[key]}
+                onChange={(e) => handleChange(key, +e.target.value)}
+              />
+            </label>
+          ))}
+          <button type="submit" className="action">
             Generate
           </button>
         </form>
 
-        <div className="pcg-preview">
-          <img
-            src={imageUrl}
-            alt="Procedural terrain"
-            style={{ maxWidth: "100%", height: "auto" }}
-          />
-        </div>
+        <img src={imageUrl} alt="Generated terrain map" className="noise-map" />
       </div>
-    </PageShell>
+    </Page>
   );
 };
 

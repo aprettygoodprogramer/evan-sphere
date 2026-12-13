@@ -14,7 +14,8 @@ const KanbanBoard: React.FC = () => {
   const [taskContent, setTaskContent] = useState<string>("");
   const [taskTime, setTaskTime] = useState<string>("");
 
-  const addTask = () => {
+  const addTask = (e: React.FormEvent) => {
+    e.preventDefault();
     if (taskContent.trim() && taskTime.trim()) {
       setTodo((prev) => [
         ...prev,
@@ -51,66 +52,67 @@ const KanbanBoard: React.FC = () => {
     e.preventDefault();
   };
 
-  const renderTasks = (tasks: Task[], column: string) =>
-    tasks.map((task) => (
-      <div
-        key={task.id}
-        className="task"
-        draggable
-        onDragStart={(e) => handleDragStart(e, task, column)}
-      >
-        <span>{task.content}</span>
-        <span className="task-time">{task.time}</span>
-      </div>
-    ));
+  const columns = [
+    { id: "todo", title: "Todo", tasks: todo, setTasks: setTodo },
+    { id: "inProgress", title: "In progress", tasks: inProgress, setTasks: setInProgress },
+    { id: "finished", title: "Finished", tasks: finished, setTasks: setFinished },
+  ];
 
   return (
-    <div className="kanban-wrap">
-      <div className="input-container">
+    <>
+      <form className="kanban-form" onSubmit={addTask}>
         <input
           type="text"
           placeholder="Task name"
+          aria-label="Task name"
           value={taskContent}
           onChange={(e) => setTaskContent(e.target.value)}
-          className="es-input"
+          className="field"
+          required
         />
         <input
           type="time"
+          aria-label="Task time"
           value={taskTime}
           onChange={(e) => setTaskTime(e.target.value)}
-          className="es-input"
+          className="field"
+          required
         />
-        <button onClick={addTask} className="es-btn es-btn--solid">
-          Add Task
+        <button type="submit" className="action">
+          Add task
         </button>
-      </div>
+      </form>
+
       <div className="kanban-board">
-        <div
-          className="column"
-          onDrop={(e) => handleDrop(e, setTodo)}
-          onDragOver={allowDrop}
-        >
-          <h3 className="column-title">Todo</h3>
-          {renderTasks(todo, "todo")}
-        </div>
-        <div
-          className="column"
-          onDrop={(e) => handleDrop(e, setInProgress)}
-          onDragOver={allowDrop}
-        >
-          <h3 className="column-title">In Progress</h3>
-          {renderTasks(inProgress, "inProgress")}
-        </div>
-        <div
-          className="column"
-          onDrop={(e) => handleDrop(e, setFinished)}
-          onDragOver={allowDrop}
-        >
-          <h3 className="column-title">Finished</h3>
-          {renderTasks(finished, "finished")}
-        </div>
+        {columns.map(({ id, title, tasks, setTasks }) => (
+          <section
+            key={id}
+            className="kanban-column"
+            onDrop={(e) => handleDrop(e, setTasks)}
+            onDragOver={allowDrop}
+          >
+            <h2 className="rule-head">{title}</h2>
+            {tasks.length === 0 && (
+              <p className="kanban-empty">
+                {id === "todo" ? "Add a task above to start." : "Drag a task here."}
+              </p>
+            )}
+            {tasks.map((task) => (
+              <div
+                key={task.id}
+                className="task"
+                draggable
+                onDragStart={(e) => handleDragStart(e, task, id)}
+              >
+                <span className={`dot task-dot--${id}`} aria-hidden="true" />
+                <span>{task.content}</span>
+                <time>{task.time}</time>
+              </div>
+            ))}
+          </section>
+        ))}
       </div>
-    </div>
+    </>
   );
 };
 

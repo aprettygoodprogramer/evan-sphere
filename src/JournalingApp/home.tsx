@@ -1,5 +1,5 @@
 import { GoogleOAuthProvider, GoogleLogin } from "@react-oauth/google";
-import PageShell from "../components/PageShell";
+import Page from "../components/Page";
 
 const Home: React.FC = () => {
   const handleLoginSuccess = (credentialResponse: any) => {
@@ -22,19 +22,16 @@ const Home: React.FC = () => {
 
   return (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
-      <PageShell backTo="/" backLabel="home" show3D>
-        <p className="es-eyebrow">journaling</p>
-        <h1 className="es-title">Journaling</h1>
-        <p className="es-subtitle">
-          Sign in with Google to start journaling.
-        </p>
-        <div style={{ marginTop: "1rem" }}>
-          <GoogleLogin
-            onSuccess={handleLoginSuccess}
-            onError={handleLoginFailure}
-          />
+      <Page title="Journaling" centered>
+        <div className="page-head">
+          <h1>Journaling</h1>
+          <p>Sign in with Google to start journaling.</p>
         </div>
-      </PageShell>
+        <GoogleLogin
+          onSuccess={handleLoginSuccess}
+          onError={handleLoginFailure}
+        />
+      </Page>
     </GoogleOAuthProvider>
   );
 };

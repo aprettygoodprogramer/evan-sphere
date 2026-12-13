@@ -1,0 +1,172 @@
+/* Ball on the left, stuck in place while the portfolio scrolls past it */
+.portfolio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 4rem;
+  width: 100%;
+  max-width: 72rem;
+}
+
+.portfolio-side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  margin-top: -5rem;
+}
+
+.portfolio-ball {
+  height: 34rem;
+}
+
+.portfolio-side p {
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--ink-faint);
+}
+
+.portfolio-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding: 4rem 0 2rem;
+}
+
+.portfolio-main > section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.portfolio-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.portfolio-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.portfolio-facts dt {
+  margin-bottom: 0.25rem;
+  font-size: var(--text-base);
+  color: var(--ink-faint);
+}
+
+.portfolio-facts dd {
+  color: var(--ink);
+}
+
+.portfolio-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  margin-top: 0.75rem;
+}
+
+.portfolio-projects h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.portfolio-projects h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.portfolio-projects h3 svg {
+  opacity: 0.5;
+}
+
+.portfolio-number,
+.portfolio-status,
+.portfolio-tech {
+  font-size: var(--text-base);
+  color: var(--ink-faint);
+}
+
+.portfolio-experiments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem 2rem;
+}
+
+.portfolio-experiments p {
+  font-size: var(--text-base);
+}
+
+.portfolio-journey {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.portfolio-journey li {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.portfolio-journey li > span {
+  flex: none;
+  width: 3rem;
+  line-height: 1.4;
+  color: var(--ink-faint);
+}
+
+.portfolio-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 2rem;
+  font-size: var(--text-base);
+  color: var(--ink-faint);
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 64rem) {
+  .portfolio {
+    grid-template-columns: minmax(0, 40rem);
+    justify-content: center;
+  }
+
+  .portfolio-side {
+    position: static;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .portfolio-ball {
+    height: 24rem;
+  }
+
+  .portfolio-main {
+    padding-top: 3rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .portfolio-ball {
+    height: 18rem;
+  }
+
+  .portfolio-experiments {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 30rem) {
+  .portfolio-facts {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

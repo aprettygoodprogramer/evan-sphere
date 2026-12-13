@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import PageShell from '../components/PageShell';
+import Page from '../components/Page';
 import './SortingVisualizer.css';
 
 const ARRAY_SIZE = 50;
@@ -11,6 +11,7 @@ const SortingVisualizer: React.FC = () => {
   const [isSorting, setIsSorting] = useState<boolean>(false);
   const [delayMs, setDelayMs] = useState<number>(100);
   const [stepMode, setStepMode] = useState<boolean>(false);
+  const [running, setRunning] = useState<string | null>(null);
 
   const manualStepRef = useRef<(() => void) | null>(null);
 
@@ -167,57 +168,84 @@ const SortingVisualizer: React.FC = () => {
     setIsSorting(false);
   };
 
+  const algorithms = [
+    { name: 'Bubble sort', sort: bubbleSort },
+    { name: 'Insertion sort', sort: insertionSort },
+    { name: 'Quick sort', sort: quickSort },
+    { name: 'Bogo sort', sort: bogoSort },
+  ];
+
+  const run = async (name: string, sort: () => Promise<void>) => {
+    setRunning(name);
+    await sort();
+    setRunning(null);
+  };
+
   return (
-    <PageShell backTo="/" backLabel="home">
-      <p className="es-eyebrow">algorithm</p>
-      <h1 className="es-title">Sorting Visualizer</h1>
+    <Page title="Sorting Visualizer" column="60rem">
+      <div className="column sort">
+        <div className="page-head">
+          <h1>Sorting Visualizer</h1>
+          <p>Pick an algorithm to watch it put the points in order.</p>
+        </div>
 
-      <div className="sort-bars">
-        {array.map((value, idx) => (
-          <div
-            key={idx}
-            className={`sort-bar${activeIndices.includes(idx) ? ' sort-bar-active' : ''}`}
-            style={{ height: `${value}px` }}
-          />
-        ))}
+        <div className="toolbar">
+          {algorithms.map(({ name, sort }) => (
+            <button
+              key={name}
+              className={`choice${running === name ? ' is-current' : ''}`}
+              onClick={() => run(name, sort)}
+              disabled={isSorting}
+            >
+              <span className={`dot${running === name ? ' is-on' : ''}`} />
+              {name}
+            </button>
+          ))}
+          <button className="choice" onClick={generateArray} disabled={isSorting}>
+            New array
+          </button>
+        </div>
+
+        <div className="sort-plot">
+          {array.map((value, idx) => (
+            <div
+              key={idx}
+              className={`sort-point${activeIndices.includes(idx) ? ' is-active' : ''}`}
+              style={{ height: `${value}px` }}
+            />
+          ))}
+        </div>
+
+        <div className="sort-settings">
+          <label className="slider">
+            <span>Delay between steps</span>
+            <output>{delayMs} ms</output>
+            <input
+              type="range"
+              min="10"
+              max="1000"
+              value={delayMs}
+              onChange={(e) => setDelayMs(Number(e.target.value))}
+              disabled={stepMode}
+            />
+          </label>
+          <label className="choice sort-step">
+            <input
+              type="checkbox"
+              checked={stepMode}
+              onChange={(e) => setStepMode(e.target.checked)}
+            />
+            <span className={`dot${stepMode ? ' is-on' : ''}`} />
+            Step mode
+          </label>
+          {stepMode && isSorting && (
+            <button className="action" onClick={handleNextStep}>
+              Next step
+            </button>
+          )}
+        </div>
       </div>
-
-      <div className="sort-controls">
-        <button className="es-btn" onClick={bubbleSort} disabled={isSorting}>Bubble Sort</button>
-        <button className="es-btn" onClick={insertionSort} disabled={isSorting}>Insertion Sort</button>
-        <button className="es-btn" onClick={quickSort} disabled={isSorting}>Quick Sort</button>
-        <button className="es-btn" onClick={bogoSort} disabled={isSorting}>Bogo Sort</button>
-        <button className="es-btn es-btn--solid" onClick={generateArray} disabled={isSorting}>New Array</button>
-      </div>
-
-      <div className="sort-settings">
-        <label className="sort-slider">
-          <span>Speed: {delayMs} ms</span>
-          <input
-            type="range"
-            min="10"
-            max="1000"
-            value={delayMs}
-            onChange={(e) => setDelayMs(Number(e.target.value))}
-            disabled={stepMode}
-          />
-        </label>
-        <label className="sort-checkbox">
-          <input
-            type="checkbox"
-            checked={stepMode}
-            onChange={(e) => setStepMode(e.target.checked)}
-          />
-          <span>Step mode</span>
-        </label>
-      </div>
-
-      {stepMode && isSorting && (
-        <button className="es-btn es-btn--solid" onClick={handleNextStep}>
-          Next Step
-        </button>
-      )}
-    </PageShell>
+    </Page>
   );
 };
 

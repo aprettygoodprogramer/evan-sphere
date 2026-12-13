@@ -1,82 +1,80 @@
-/* Task Manager (kanban) — B&W, on top of the global theme */
-
-.kanban-wrap {
-  width: 100%;
-  max-width: 64rem;
+.kanban {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-top: 3rem;
 }
 
-.input-container {
+.kanban-form {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 1.5rem 0 2rem;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
 }
 
-.input-container .es-input {
+.kanban-form .field:first-child {
   flex: 1 1 14rem;
 }
 
 .kanban-board {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
-  align-items: start;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 3rem;
 }
 
-.column {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem;
-  background: #ffffff;
-  border: 1px solid var(--es-border);
-  min-height: 50vh;
+.kanban-column {
+  min-height: 24rem;
 }
 
-.column-title {
-  font-family: var(--es-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--es-black);
-  opacity: 0.85;
-  text-align: center;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--es-border);
+.kanban-empty {
+  padding: 1rem 0;
+  color: var(--ink-faint);
 }
 
 .task {
-  padding: 0.85rem 1rem;
-  background: #ffffff;
-  border: 1px solid var(--es-black);
-  color: var(--es-black);
-  cursor: grab;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 0.75rem;
-  font-family: var(--es-font);
-  font-size: 1rem;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  padding: 0.875rem 0;
+  color: var(--ink);
+  cursor: grab;
+  border-bottom: 1px solid var(--rule);
 }
 
 .task:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0 0 0 / 0.08);
+  border-bottom-color: #000;
 }
 
 .task:active {
   cursor: grabbing;
 }
 
-.task.dragging {
-  opacity: 0.8;
-  transform: rotate(2deg) scale(1.03);
-  box-shadow: 0 10px 24px rgba(0 0 0 / 0.12);
+.task span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-.task-time {
-  font-family: var(--es-mono);
-  font-size: 0.8rem;
-  opacity: 0.6;
+.task time {
+  font-size: var(--text-base);
+  color: var(--ink-faint);
+}
+
+/* The dot fills up as the task moves along */
+.task-dot--inProgress {
+  background: linear-gradient(to right, #000 50%, transparent 50%);
+}
+
+.task-dot--finished {
+  background: #000;
+}
+
+@media (max-width: 48rem) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban-column {
+    min-height: 8rem;
+  }
 }

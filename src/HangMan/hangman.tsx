@@ -1,19 +1,9 @@
 import { useState, FormEvent } from "react";
-import PageShell from "../components/PageShell";
+import Page from "../components/Page";
+import Gallows, { MAX_WRONG_GUESSES } from "./Gallows";
 import "./hangman.css";
 
 import words from "./wordlist.json";
-
-
-const hangImages = [
-  "https://i.imgur.com/pm1lAxA.png", // 0 wrong guesses
-  "https://i.imgur.com/Sa9eHw4.png", // 1
-  "https://i.imgur.com/zyPruez.png", // 2
-  "https://i.imgur.com/NBqB0YF.png", // 3
-  "https://i.imgur.com/Z8pqLp9.png", // 4
-  "https://i.imgur.com/XslnI6Q.png", // 5 (Game Over)
-];
-const MAX_WRONG_GUESSES = hangImages.length - 1;
 
 const getRandomWord = () => {
   const randomIndex = Math.floor(Math.random() * words.length);
@@ -56,72 +46,61 @@ function HangMan() {
     setInputValue("");
   };
 
-  const displayedWord = word
-    .split("")
-    .map((char) => (guessedLetters.has(char) ? char : "_"))
-    .join(" ");
-
   return (
-    <PageShell backTo="/" backLabel="home">
-      <p className="es-eyebrow">game</p>
-      <h1 className="es-title">Hangman</h1>
+    <Page title="Hangman" centered>
+      <h1>Hangman</h1>
 
-      <div className="hangman-game">
-        <img
-          src={hangImages[wrongGuesses]}
-          alt={`Hangman state with ${wrongGuesses} wrong guesses`}
-          className="hangman-image"
-        />
+      <div className="hangman">
+        <Gallows wrongGuesses={wrongGuesses} />
 
-        <div className="hangman-info">
-          <p className="hangman-status">
-            {isGameOver
-              ? isWin
-                ? "Congratulations, you won!"
-                : "Game over!"
+        <div className="hangman-play">
+          <p role="status">
+            {isWin
+              ? "Congratulations, you won!"
+              : isLoss
+              ? "Game over! The word was:"
               : "Guess the word:"}
           </p>
-          <p
-            className={`hangman-word ${isWin ? "is-win" : ""} ${
-              isLoss ? "is-loss" : ""
-            }`}
-          >
-            {isLoss ? word : displayedWord}
+
+          <p className="hangman-word">
+            {word.split("").map((char, i) => (
+              <span key={i}>
+                {isGameOver || guessedLetters.has(char) ? char : "\u00a0"}
+              </span>
+            ))}
           </p>
 
-          {!isGameOver && (
+          {isGameOver ? (
+            <button onClick={restartGame} className="action">
+              New game
+            </button>
+          ) : (
             <form onSubmit={handleSubmit} className="hangman-form">
               <input
                 type="text"
+                aria-label="Your letter"
                 maxLength={1}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                className="es-input hangman-letter"
+                className="field"
+                autoComplete="off"
                 autoFocus
               />
-              <button type="submit" className="es-btn es-btn--solid">
+              <button type="submit" className="action">
                 Guess
+              </button>
+              <button type="button" onClick={restartGame} className="choice">
+                New game
               </button>
             </form>
           )}
 
-          <div className="hangman-guessed">
-            <p>Guessed:</p>
-            <div className="hangman-chips">
-              {[...guessedLetters].sort().map((letter) => (
-                <span key={letter} className="es-tag">
-                  {letter}
-                </span>
-              ))}
-            </div>
-          </div>
+          <p className="hangman-guessed">
+            Guessed: {[...guessedLetters].sort().join(" ") || "nothing yet"}
+          </p>
         </div>
       </div>
-
-      <button onClick={restartGame} className="es-btn es-btn--solid">
-        New Game
-      </button>
-    </PageShell>
+    </Page>
   );
 }
 

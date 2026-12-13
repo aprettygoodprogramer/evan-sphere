@@ -1,26 +1,60 @@
-/* Pathfinding visualizer — B&W, on top of the global theme */
-
-.path-controls {
+.path {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 1.5rem 0;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 3rem;
 }
 
-.path-mode {
-  font-family: var(--es-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  color: var(--es-black);
-  opacity: 0.6;
-  margin-left: 0.5rem;
+.path-scroll {
+  overflow-x: auto;
 }
 
-.path-grid-scroll {
-  width: 100%;
-  overflow: auto;
-  border: 1px solid var(--es-border);
-  background: #ffffff;
-  padding: 4px;
+/* The home page's background grid, as something you can draw on */
+.path-grid {
+  display: grid;
+  width: max-content;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  border: solid var(--grid-line);
+  border-width: 0 1px 1px 0;
+}
+
+.path-cell {
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.path-cell--wall {
+  background: #000;
+}
+
+.path-cell--start,
+.path-cell--goal {
+  color: #fff;
+  background: #000;
+  border-radius: 50%;
+}
+
+.path-cell--path::before,
+.path-cell--visited::before {
+  content: "";
+  border-radius: 50%;
+}
+
+.path-cell--path::before {
+  width: 0.625rem;
+  height: 0.625rem;
+  background: #000;
+}
+
+.path-cell--visited::before {
+  width: 0.25rem;
+  height: 0.25rem;
+  background: rgb(0 0 0 / 0.3);
 }

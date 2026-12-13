@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./App.css";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
+import Page from "./components/Page.tsx";
 import App from "./landingPage/App.tsx";
 import About from "./about/About.tsx";
 import Contact from "./contact/Contact.tsx";
@@ -21,14 +22,12 @@ const TimeManager = lazy(() => import("./TimeManager/TimeManagerPage.tsx"));
 const DrawingGrid = lazy(() => import("./pathfinding/DrawingGrid.tsx"));
 
 const NotFound = () => (
-  <div className="es-page">
-    <div className="es-grid-static" />
-    <div className="es-content">
-      <h1 className="es-title">404</h1>
-      <p className="es-subtitle">This page drifted off the grid.</p>
-      <a href="/" className="es-link">← back home</a>
+  <Page title="Page not found" centered>
+    <div className="page-head">
+      <h1>404</h1>
+      <p>This page drifted off the grid.</p>
     </div>
-  </div>
+  </Page>
 );
 
 const router = createBrowserRouter([
@@ -60,7 +59,7 @@ const router = createBrowserRouter([
   {
     path: "/TimeManager",
     element: (
-      <Suspense fallback={<div className="es-status">Loading…</div>}>
+      <Suspense fallback={<p className="page">Loading…</p>}>
         <TimeManager />
       </Suspense>
     ),
@@ -92,7 +91,7 @@ const router = createBrowserRouter([
   {
     path: "/pathfinding",
     element: (
-      <Suspense fallback={<div className="es-status">Loading…</div>}>
+      <Suspense fallback={<p className="page">Loading…</p>}>
         <DrawingGrid />
       </Suspense>
     ),

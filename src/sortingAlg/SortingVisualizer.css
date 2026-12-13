@@ -1,88 +1,89 @@
-/* Sorting visualizer — B&W, on top of the global theme */
+.sort {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 3rem;
+}
 
-.sort-bars {
+.sort-plot {
   display: flex;
   align-items: flex-end;
-  justify-content: center;
   height: 320px;
-  width: 100%;
-  max-width: 56rem;
-  padding: 10px;
-  background: #ffffff;
-  border: 1px solid var(--es-border);
+  border-bottom: 1px solid #000;
 }
 
-.sort-bar {
-  width: 12px;
-  margin: 0 2px;
-  background-color: #e5e7eb;
-  transition: height 0.2s ease, background-color 0.2s ease;
+/* A value is a point on a line, like the corners of the ball */
+.sort-point {
+  position: relative;
+  flex: 1;
+  transition: height 0.2s ease;
 }
 
-.sort-bar-active {
-  background-color: #000000;
+.sort-point::before,
+.sort-point::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.sort-controls {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.6rem;
+.sort-point::before {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgb(0 0 0 / 0.25);
+}
+
+.sort-point::after {
+  top: 0;
+  width: min(0.625rem, 80%);
+  aspect-ratio: 1;
+  background: #fff;
+  border: 1px solid #000;
+  border-radius: 50%;
+}
+
+@media (max-width: 40rem) {
+  .sort-point::after {
+    width: 5px;
+  }
+}
+
+.sort-point.is-active::before {
+  width: 2px;
+  background: #000;
+}
+
+.sort-point.is-active::after {
+  background: #000;
 }
 
 .sort-settings {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 1.5rem;
-  font-family: var(--es-mono);
-  font-size: 0.85rem;
-  color: var(--es-black);
-  opacity: 0.85;
+  gap: 1rem 2.5rem;
 }
 
-.sort-slider {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  align-items: center;
+.sort-settings .slider {
+  width: 100%;
+  max-width: 20rem;
 }
 
-.sort-slider input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 200px;
-  height: 2px;
-  background: var(--es-black);
-  outline: none;
-}
-
-.sort-slider input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 14px;
-  height: 14px;
-  background: var(--es-black);
+.sort-step {
+  position: relative;
   cursor: pointer;
-  border-radius: 50%;
 }
 
-.sort-slider input[type="range"]::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  background: var(--es-black);
+.sort-step input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   cursor: pointer;
-  border: none;
-  border-radius: 50%;
+  opacity: 0;
 }
 
-.sort-checkbox {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.sort-checkbox input[type="checkbox"] {
-  accent-color: #000000;
+.sort-step:focus-within {
+  outline: 1px solid #000;
+  outline-offset: 4px;
 }

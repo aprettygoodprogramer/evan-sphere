@@ -1,58 +1,43 @@
-import { Mail } from "lucide-react";
+import Page from "../components/Page";
 import GithubIcon from "../components/GithubIcon";
-import PageShell from "../components/PageShell";
+import { Mail } from "lucide-react";
+import "./contact.css";
 
 function Contact() {
   return (
-    <PageShell backTo="/" backLabel="home" show3D>
-      <p className="es-eyebrow">contact</p>
-      <h1 className="es-title">Let's connect</h1>
-      <p className="es-subtitle">
-        Always down to chat about code, tech, or gaming.
-      </p>
+    <Page title="Contact" centered>
+      <div className="page-head">
+        <h1>Let's connect</h1>
+        <p>Always down to chat about code, tech, or gaming.</p>
+      </div>
 
-      <div className="es-icons" style={{ marginTop: "1rem" }}>
+      <div className="contact-ways">
+        <a href="mailto:hello@evan-sphere.com">
+          <Mail size={20} aria-hidden />
+          hello@evan-sphere.com
+        </a>
         <a
           href="https://github.com/aprettygoodprogramer"
           target="_blank"
           rel="noopener noreferrer"
-          className="es-icon"
-          aria-label="GitHub"
         >
-          <GithubIcon size={24} />
-        </a>
-        <a
-          href="mailto:hello@evan-sphere.com"
-          className="es-icon"
-          aria-label="Email"
-        >
-          <Mail size={24} />
+          <GithubIcon size={20} />
+          aprettygoodprogramer
         </a>
       </div>
 
-      <div className="es-prose" style={{ textAlign: "center", alignItems: "center" }}>
-        <p style={{ textAlign: "center" }}>
-          <a
-            href="https://evan-sphere.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="es-link"
-          >
-            evan-sphere.com
-          </a>
-        </p>
-        <p style={{ textAlign: "center" }}>
-          <a
-            href="https://quizlitic.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="es-link"
-          >
-            quizlitic.com
-          </a>
-        </p>
+      <div className="links contact-sites">
+        <a href="https://evanducas.com" target="_blank" rel="noopener noreferrer">
+          evanducas.com
+        </a>
+        <a href="https://quizlitic.com" target="_blank" rel="noopener noreferrer">
+          quizlitic.com
+        </a>
+        <a href="https://particular.life" target="_blank" rel="noopener noreferrer">
+          particular.life
+        </a>
       </div>
-    </PageShell>
+    </Page>
   );
 }
 

@@ -1,0 +1,36 @@
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem 3rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.about ul,
+.about dl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 1rem;
+}
+
+.about dl > div {
+  display: flex;
+  gap: 1rem;
+}
+
+.about dt {
+  flex: none;
+  width: 3rem;
+  color: var(--ink);
+}
+
+.about-journey {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 40rem) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}

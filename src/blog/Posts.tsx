@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { formatDate } from "./formatDate";
 
 const API_BASE_URL = import.meta.env.VITE_BLOG_URL || "http://localhost:3000";
 
@@ -10,6 +11,17 @@ interface Post {
   slug: string;
   created_at: string | null;
 }
+
+// First lines of a post without its headings or markdown symbols
+const excerpt = (markdown: string) =>
+  markdown
+    .replace(/^#+ .*$/gm, "")
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`>#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .substring(0, 150)
+    .replace(/[\s.,!?]*\s\S*$/, "");
 
 const Posts = () => {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -34,42 +46,31 @@ const Posts = () => {
     fetchPosts();
   }, []);
 
-  if (loading) return <div className="es-status">Loading posts…</div>;
-  if (error) return <div className="es-status">Error: {error}</div>;
-
   return (
-    <div className="es-content es-content--wide" style={{ maxWidth: "48rem" }}>
-      <p className="es-eyebrow">writing</p>
-      <h1 className="es-title" style={{ textAlign: "left" }}>Blog</h1>
+    <div className="column blog">
+      <h1>Blog</h1>
 
-      {posts.length === 0 && (
-        <p className="es-subtitle" style={{ textAlign: "left" }}>
-          No posts yet. Check back soon.
-        </p>
-      )}
-
-      <div className="es-grid" style={{ gridTemplateColumns: "1fr", marginTop: "1.5rem" }}>
-        {posts.map((post) => (
-          <article key={post.id} className="es-card" style={{ textDecoration: "none" }}>
-            <Link to={`/blog/${post.slug}`} className="es-card-title" style={{ textDecoration: "none" }}>
-              {post.title}
-            </Link>
-            <div className="post-meta">
-              <span className="post-slug">/{post.slug}</span>
-              {post.created_at && (
-                <time className="post-date" dateTime={post.created_at}>
-                  {new Date(post.created_at).toLocaleDateString("en-US", {
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </time>
-              )}
-            </div>
-            <p className="es-card-desc">{post.content.substring(0, 150)}…</p>
-          </article>
-        ))}
+      <div role="status">
+        {loading && <p>Loading posts…</p>}
+        {error && <p>Couldn't load the posts ({error}). Try reloading the page.</p>}
+        {!loading && !error && posts.length === 0 && (
+          <p>No posts yet. Check back soon.</p>
+        )}
       </div>
+
+      <ul className="blog-list">
+        {posts.map((post) => (
+          <li key={post.id}>
+            <Link to={`/blog/${post.slug}`} className="entry">
+              <h3>{post.title}</h3>
+              {post.created_at && (
+                <time dateTime={post.created_at}>{formatDate(post.created_at)}</time>
+              )}
+              <p>{excerpt(post.content)}…</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

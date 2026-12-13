@@ -1,96 +1,66 @@
-/* Hangman — B&W, sits on top of the global theme */
-
-.hangman-game {
+.hangman {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   align-items: center;
-  gap: 2.5rem;
-  padding: 2rem;
-  border: 1px solid var(--es-border);
-  background: #ffffff;
-  max-width: 48rem;
+  justify-content: center;
+  gap: 2rem 5rem;
 }
 
-.hangman-image {
-  width: 240px;
-  height: auto;
-  max-height: 320px;
-  object-fit: contain;
-  filter: grayscale(1) contrast(1.1);
+.gallows {
+  width: 12.5rem;
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.hangman-info {
+.hangman-play {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-  min-width: 260px;
-  text-align: center;
-}
-
-.hangman-status {
-  font-family: var(--es-font);
-  font-size: 1.1rem;
-  color: var(--es-black);
-  opacity: 0.7;
+  gap: 1.75rem;
+  width: 20rem;
+  max-width: 100%;
 }
 
 .hangman-word {
-  font-family: var(--es-mono);
-  font-size: 2.4rem;
-  font-weight: 600;
-  letter-spacing: 0.4rem;
-  color: var(--es-black);
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--es-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 0.5rem;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: #000;
 }
 
-.hangman-word.is-win {
-  opacity: 1;
-  border-color: var(--es-black);
-}
-
-.hangman-word.is-loss {
-  opacity: 1;
-  text-decoration: line-through;
-  letter-spacing: 0.2rem;
+.hangman-word span {
+  width: 1.75rem;
+  border-bottom: 1px solid #000;
 }
 
 .hangman-form {
   display: flex;
-  justify-content: center;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 1.25rem;
 }
 
-.hangman-letter {
-  width: 3.25rem;
-  height: 3.25rem;
-  font-size: 1.5rem;
+/* Round, so it doesn't read as one more blank in the word */
+.hangman-form .field {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  font-size: var(--text-xl);
+  border: 1px solid #000;
+  border-radius: 50%;
   text-align: center;
   text-transform: uppercase;
-  padding: 0;
+}
+
+.hangman-form .field:focus {
+  box-shadow: 0 0 0 1px #000;
 }
 
 .hangman-guessed {
-  font-family: var(--es-font);
-  color: var(--es-black);
-  opacity: 0.8;
-}
-
-.hangman-chips {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-  min-height: 1.75rem;
-}
-
-@media (max-width: 40rem) {
-  .hangman-game {
-    flex-direction: column;
-    gap: 1.5rem;
-    padding: 1.25rem;
-  }
+  color: var(--ink-faint);
 }

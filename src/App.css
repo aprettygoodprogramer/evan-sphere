@@ -1,16 +1,19 @@
-/* ==================================================================
-   Evan Sphere — global theme
-   Black & white, minimalist, Buda font.
-   ================================================================== */
+/* Evan Sphere: the evanducas.com look.
+   One thin typeface (Buda), black on white, hairlines instead of boxes. */
 
 :root {
-  --es-black: #000000;
-  --es-grid: #e5e7eb;
-  --es-muted: rgba(0 0 0 / 0.8);
-  --es-muted-soft: rgba(0 0 0 / 0.6);
-  --es-border: rgba(0 0 0 / 0.12);
-  --es-font: "Buda", "Georgia", serif;
-  --es-mono: "Fira Code", "Monaco", "Consolas", monospace;
+  --ink: rgb(0 0 0 / 0.9);
+  --ink-soft: rgb(0 0 0 / 0.75);
+  --ink-faint: rgb(0 0 0 / 0.6);
+  --rule: rgb(0 0 0 / 0.1);
+  --grid-line: #e5e7eb;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-4xl: 2.25rem;
 }
 
 *,
@@ -21,368 +24,346 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   min-height: 100vh;
-  font-family: var(--es-font);
-  color: var(--es-black);
-  background: #ffffff;
+  font-family: "Buda", Georgia, serif;
+  font-weight: 300;
+  font-size: var(--text-lg);
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  color: var(--ink-soft);
+  background: #fff;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: inherit;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: var(--text-4xl);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
 a {
   color: inherit;
+  text-decoration: none;
 }
 
-/* ------------------------------------------------------------------
-   Page shell — shared chrome for every page
------------------------------------------------------------------- */
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 
-.es-page {
+:focus-visible {
+  outline: 1px solid #000;
+  outline-offset: 4px;
+}
+
+::selection {
+  color: #fff;
+  background: #000;
+}
+
+/* ---------- Page frame ---------- */
+
+.page {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 2rem;
   min-height: 100vh;
-  width: 100%;
-  background: #ffffff;
-  padding: 4rem 1rem;
-  overflow-x: hidden;
+  padding: 5rem 1.5rem 1.5rem;
 }
 
-.es-page.es-page--top {
-  justify-content: flex-start;
+.page--centered {
+  justify-content: center;
+  text-align: center;
 }
 
-.es-grid-static,
-.es-grid-masked {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-image:
-    linear-gradient(to right, var(--es-grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--es-grid) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.es-grid-static {
-  opacity: 0.2;
-}
-
-.es-grid-masked {
-  -webkit-mask-image: radial-gradient(600px circle at 50% 50%, black, transparent 80%);
-  mask-image: radial-gradient(600px circle at 50% 50%, black, transparent 80%);
-}
-
-.es-back {
+.page-back {
   position: absolute;
-  top: 1.25rem;
+  top: 1.5rem;
   left: 1.5rem;
-  z-index: 20;
-  font-family: var(--es-font);
-  font-size: 0.875rem;
-  color: var(--es-black);
-  opacity: 0.8;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-base);
+  color: var(--ink-faint);
+}
+
+.page-back:hover {
+  color: #000;
   text-decoration: none;
-  transition: opacity 0.2s ease;
 }
 
-.es-back:hover {
-  opacity: 1;
-  text-decoration: underline;
+/* Every page's content column; pages override --column when they need more */
+.column {
+  width: 100%;
+  max-width: var(--column, 40rem);
 }
 
-.es-content {
-  position: relative;
-  z-index: 10;
+.page-head {
   display: flex;
   flex-direction: column;
+  gap: 1rem;
+}
+
+.page-head p {
+  max-width: 34rem;
+}
+
+.page--centered .page-head {
   align-items: center;
-  gap: 1.5rem;
+}
+
+/* ---------- Ball ---------- */
+
+.ball {
   width: 100%;
-  max-width: 64rem;
-  text-align: center;
-}
-
-.es-content--wide {
-  text-align: left;
-  align-items: stretch;
-}
-
-.es-title {
-  font-family: var(--es-font);
-  font-size: clamp(2rem, 6vw, 3rem);
-  color: var(--es-black);
-  opacity: 0.9;
-  line-height: 1.15;
-}
-
-.es-subtitle {
-  max-width: 32rem;
-  font-family: var(--es-font);
-  font-size: 1.125rem;
-  color: var(--es-black);
-  opacity: 0.8;
-}
-
-.es-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1.5rem;
-}
-
-.es-link {
-  font-family: var(--es-font);
-  font-size: 0.95rem;
-  color: var(--es-black);
-  opacity: 0.8;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-}
-
-.es-link:hover {
-  opacity: 1;
-  text-decoration: underline;
-}
-
-.es-icons {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.es-icon {
-  color: var(--es-black);
-  opacity: 0.8;
-  transition: opacity 0.2s ease;
-}
-
-.es-icon:hover {
-  opacity: 1;
-}
-
-/* Buttons */
-.es-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.7rem 1.4rem;
-  font-family: var(--es-font);
-  font-size: 0.95rem;
-  color: var(--es-black);
-  background: transparent;
-  border: 1px solid var(--es-black);
-  border-radius: 0;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
-}
-
-.es-btn:hover,
-.es-btn:focus-visible {
-  background: var(--es-black);
-  color: #ffffff;
-}
-
-.es-btn--solid {
-  background: var(--es-black);
-  color: #ffffff;
-}
-
-.es-btn--solid:hover {
-  background: transparent;
-  color: var(--es-black);
-}
-
-.es-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* Section heading */
-.es-section-title {
-  font-family: var(--es-font);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  color: var(--es-black);
-  opacity: 0.9;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-.es-eyebrow {
-  font-family: var(--es-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--es-black);
-  opacity: 0.5;
-}
-
-/* Card grid */
-.es-grid {
-  display: grid;
-  width: 100%;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-}
-
-.es-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.5rem;
-  background: #ffffff;
-  border: 1px solid var(--es-border);
-  text-decoration: none;
-  color: var(--es-black);
-  text-align: left;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.es-card:hover,
-.es-card:focus-visible {
-  transform: translateY(-4px);
-  border-color: var(--es-black);
-  box-shadow: 0 8px 24px rgba(0 0 0 / 0.08);
-}
-
-.es-card-title {
-  font-family: var(--es-font);
-  font-size: 1.25rem;
-  opacity: 0.95;
-}
-
-.es-card-desc {
-  font-family: var(--es-font);
-  font-size: 0.95rem;
-  opacity: 0.7;
-  line-height: 1.5;
-}
-
-.es-card-link {
-  margin-top: auto;
-  font-family: var(--es-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.7;
-}
-
-.es-card:hover .es-card-link {
-  opacity: 1;
-}
-
-/* Tag chips */
-.es-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.es-tag {
-  font-family: var(--es-mono);
-  font-size: 0.75rem;
-  padding: 0.25rem 0.6rem;
-  border: 1px solid var(--es-border);
-  color: var(--es-black);
-  opacity: 0.8;
-}
-
-/* 3D footer object */
-.es-footer-3d {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  max-width: 48rem;
-  height: 16rem;
-  margin-top: 2rem;
   cursor: grab;
+  touch-action: pan-y;
 }
 
-.es-footer-3d:active {
+.ball:active {
   cursor: grabbing;
 }
 
-/* Generic prose block (about / contact / blog) */
-.es-prose {
-  position: relative;
-  z-index: 10;
-  width: 100%;
-  max-width: 48rem;
-  text-align: left;
+.ball--footer {
+  height: 12rem;
+  max-width: 28rem;
+  margin-top: auto;
 }
 
-.es-prose p {
-  font-family: var(--es-font);
-  font-size: 1.1rem;
-  color: var(--es-black);
-  opacity: 0.85;
-  margin-bottom: 1rem;
+.page--centered .ball--footer {
+  margin-top: 0;
 }
 
-.es-prose h2 {
-  font-family: var(--es-font);
-  font-size: 1.5rem;
-  margin: 2rem 0 1rem;
-  opacity: 0.95;
+.ball-label {
+  display: block;
+  padding: 0.25rem 0.5rem;
+  font-family: "Buda", Georgia, serif;
+  font-weight: 300;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: #000;
+  white-space: nowrap;
+  user-select: none;
+  background: rgb(255 255 255 / 0.6);
 }
 
-.es-prose ul {
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0;
+.ball-label:hover,
+.ball-label.is-active {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: rgb(255 255 255 / 0.9);
 }
 
-.es-prose li {
-  font-family: var(--es-font);
-  font-size: 1.05rem;
-  opacity: 0.8;
-  padding: 0.3rem 0;
-  border-bottom: 1px solid var(--es-border);
+.ball-label.is-active {
+  font-size: var(--text-base);
+  transform: translateY(-1.5rem);
 }
 
-/* Forms (shared by interactive apps) */
-.es-input {
-  font-family: var(--es-mono);
-  font-size: 0.95rem;
-  padding: 0.6rem 0.8rem;
-  color: var(--es-black);
-  background: #ffffff;
-  border: 1px solid var(--es-border);
+/* ---------- Shared pieces ---------- */
+
+/* Open when idle, filled when it's the current one */
+.dot {
+  flex: none;
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px solid #000;
+  border-radius: 50%;
+  transition: background-color 0.15s;
+}
+
+.dot.is-on {
+  background: #000;
+}
+
+.rule-head {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.page--centered .links {
+  justify-content: center;
+}
+
+.link-out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.link-out svg {
+  opacity: 0.5;
+}
+
+/* Name plus one line about it, used wherever pages are listed */
+.entry {
+  display: block;
+}
+
+.entry:hover {
+  text-decoration: none;
+}
+
+.entry:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.entry p {
+  margin-top: 0.25rem;
+  color: var(--ink-faint);
+}
+
+/* A quiet text button. Add .dot inside for a choice that can be current. */
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  color: var(--ink-soft);
+}
+
+.choice:hover:not(:disabled) {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The one main action on a tool page */
+.action {
+  min-height: 2.5rem;
+  padding: 0 1.25rem;
+  color: #fff;
+  background: #000;
+  border: 1px solid #000;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.action:hover:not(:disabled) {
+  color: #000;
+  background: #fff;
+}
+
+.choice:disabled,
+.action:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.choice.is-current:disabled {
+  opacity: 1;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+}
+
+.field {
+  min-height: 2.5rem;
+  padding: 0.25rem 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(0 0 0 / 0.5);
   border-radius: 0;
+}
+
+.field::placeholder {
+  color: var(--ink-faint);
+}
+
+.field:focus {
   outline: none;
-  transition: border-color 0.2s ease;
+  border-bottom-color: #000;
+  box-shadow: 0 1px 0 #000;
 }
 
-.es-input:focus {
-  border-color: var(--es-black);
+/* A hairline with a ball point for a thumb */
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 1rem;
 }
 
-/* Status text */
-.es-status {
-  position: relative;
-  z-index: 10;
-  font-family: var(--es-font);
-  font-size: 1.1rem;
-  color: var(--es-black);
-  opacity: 0.8;
+.slider output {
+  color: var(--ink-faint);
 }
 
-@media (max-width: 40rem) {
-  .es-page {
-    padding: 3rem 1rem;
-  }
+.slider input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 1.5rem;
+  background: linear-gradient(#000, #000) center / 100% 1px no-repeat;
+  cursor: pointer;
+}
 
-  .es-grid {
-    grid-template-columns: 1fr;
+.slider input:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  background: #000;
+  border-radius: 50%;
+}
+
+.slider input::-moz-range-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  background: #000;
+  border: 0;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

@@ -1,19 +1,13 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github.css";
+import { formatDate } from "./formatDate";
 import "./markdown.css";
 
 const API_BASE_URL = import.meta.env.VITE_BLOG_URL || "https://localhost:3000";
-
-declare module "react-markdown" {
-  interface ReactMarkdownProps {
-    className?: string;
-    children?: string;
-  }
-}
 
 interface Post {
   id: number;
@@ -46,28 +40,22 @@ const PostPage = () => {
     fetchPost();
   }, [slug]);
 
-  if (loading) return <div className="es-status">Loading post…</div>;
-  if (error) return <div className="es-status">Error: {error}</div>;
-  if (!post) return <div className="es-status">Post not found</div>;
+  if (!post) {
+    return (
+      <p className="column blog" role="status">
+        {loading ? "Loading post…" : `Couldn't load this post (${error ?? "not found"}).`}
+      </p>
+    );
+  }
 
   return (
-    <article className="post-content">
-      <Link to="/blog" className="es-link" style={{ fontSize: "0.85rem" }}>
-        ← all posts
-      </Link>
-      <h1 className="post-title">{post.title}</h1>
-      <div className="post-meta">
+    <article className="column blog">
+      <header>
+        <h1>{post.title}</h1>
         {post.created_at && (
-          <time className="post-date" dateTime={post.created_at}>
-            {new Date(post.created_at).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </time>
+          <time dateTime={post.created_at}>{formatDate(post.created_at)}</time>
         )}
-        <span className="post-slug">/{post.slug}</span>
-      </div>
+      </header>
       <div className="markdown-body">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
