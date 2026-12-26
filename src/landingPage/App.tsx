@@ -57,9 +57,6 @@ function App() {
         </a>
 
         <div className="home-sites">
-          <a href="https://evanducas.com" target="_blank" rel="noopener noreferrer">
-            evanducas.com
-          </a>
           <a href="https://quizlitic.com" target="_blank" rel="noopener noreferrer">
             quizlitic.com
           </a>
